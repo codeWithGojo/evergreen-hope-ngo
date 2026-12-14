@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, Heart, Lock, Sparkles } from "lucide-react";
+import { Check, Clock, Heart, Lock, Sparkles } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import { amountImpact, donationAmounts, photos } from "@/data/site";
 import { useUI } from "@/lib/ui";
@@ -10,6 +10,7 @@ import { MagneticButton } from "./ui/MagneticButton";
 import { Photo } from "./ui/Photo";
 import { ClipReveal, Reveal } from "./ui/Reveal";
 import { SectionLabel } from "./ui/SectionLabel";
+import { useShake } from "./ui/useShake";
 
 type Choice = number | "custom";
 
@@ -21,6 +22,7 @@ export function DonationSection() {
   const [error, setError] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const errId = useId();
+  const [boxRef, shake] = useShake<HTMLDivElement>();
 
   const amount = choice === "custom" ? Number(custom) : choice;
 
@@ -32,9 +34,10 @@ export function DonationSection() {
 
   const submit = () => {
     if (choice === "custom") {
-      if (!custom.trim()) return setError("Enter an amount to continue.");
-      if (!Number.isFinite(amount) || amount < 1) return setError("Please enter at least $1.");
-      if (amount > 100000) return setError("For gifts above $100,000 please contact our team directly.");
+      const fail = (m: string) => { setError(m); shake(); input.current?.focus(); };
+      if (!custom.trim()) return fail("Enter an amount to continue.");
+      if (!Number.isFinite(amount) || amount < 1) return fail("Please enter at least $1.");
+      if (amount > 100000) return fail("For gifts above $100,000 please contact our team directly.");
     }
     setError("");
     open({ kind: "donate", amount: Math.round(amount * 100) / 100, frequency: freq });
@@ -46,16 +49,22 @@ export function DonationSection() {
     <section id="donate" className="relative overflow-hidden bg-cream py-20 sm:py-28 lg:py-32">
       <div className="wrap grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
         <div>
-          <Reveal><SectionLabel tone="sun">Make a difference today</SectionLabel></Reveal>
+          <Reveal>
+            <span className="eyebrow bg-sun/20 text-ink">
+              <Clock className="h-3.5 w-3.5 text-heading" aria-hidden="true" />
+              <span className="shimmer">The lean season is weeks away</span>
+            </span>
+          </Reveal>
           <AnimatedHeading text={"Your Kindness Can\n*Change* a Life."} className="h-section mt-5 text-heading" />
           <Reveal delay={0.1}>
             <p className="mt-5 max-w-[32rem] text-[16.5px] leading-[1.7] text-ink/70">
-              Choose how you&rsquo;d like to contribute. Every act of generosity helps create opportunities for
-              people and communities.
+              Choose how you&rsquo;d like to contribute. Families are planning today for the hungry months ahead, and{" "}
+              <span className="mark font-semibold text-ink">a gift this week</span> reaches them before the shelves run empty.
             </p>
           </Reveal>
 
-          <Reveal delay={0.15} className="mt-8 rounded-[28px] bg-card p-4 shadow-[0_30px_60px_-40px_rgba(4,41,31,.5)] ring-1 ring-ink/5 sm:p-6">
+          <Reveal delay={0.15} className="mt-8 rounded-[28px] bg-card p-4 shadow-lift ring-1 ring-ink/5 sm:p-6">
+            <div ref={boxRef}>
             {/* Frequency toggle */}
             <div role="radiogroup" aria-label="Donation frequency" className="relative grid grid-cols-2 rounded-full bg-cream p-1">
               {(["once", "monthly"] as const).map((f) => (
@@ -135,14 +144,14 @@ export function DonationSection() {
 
             <div className="mt-4 min-h-[44px] text-[14px] leading-snug" aria-live="polite">
               {error ? (
-                <p id={errId} className="font-semibold text-[#b42318]">{error}</p>
+                <p id={errId} role="alert" className="font-semibold text-[#b42318] dark:text-[#ff9b8f]">{error}</p>
               ) : amount > 0 && amountImpact[amount] ? (
                 <p className="flex gap-2 text-heading">
                   <Sparkles className="mt-0.5 h-4 w-4 flex-none text-sun" aria-hidden="true" />
                   <span><strong>${amount}</strong> {amountImpact[amount]}. <span className="text-ink/45">(Illustrative)</span></span>
                 </p>
               ) : (
-                <p className="text-ink/55">Every amount helps — choose what feels right for you.</p>
+                <p className="font-medium text-ink/60">Every amount helps, and it helps most when it arrives early.</p>
               )}
             </div>
 
@@ -152,9 +161,10 @@ export function DonationSection() {
               </MagneticButton>
               <MagneticButton href="#volunteer" variant="outline" className="flex-1">Become a Volunteer</MagneticButton>
             </div>
-            <p className="mt-4 flex items-center justify-center gap-1.5 text-[12.5px] text-ink/50">
+            <p className="mt-4 flex items-center justify-center gap-1.5 text-[12.5px] font-medium text-ink/50">
               <Lock className="h-3.5 w-3.5" aria-hidden="true" /> Demo only — payment integration is not connected.
             </p>
+            </div>
           </Reveal>
         </div>
 

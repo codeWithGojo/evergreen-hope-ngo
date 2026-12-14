@@ -1,13 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 import { stories } from "@/data/site";
 import { useUI } from "@/lib/ui";
 import { AnimatedHeading } from "./ui/AnimatedHeading";
 import { Photo } from "./ui/Photo";
 import { Reveal, Stagger, staggerChild } from "./ui/Reveal";
 import { SampleNote, SectionLabel } from "./ui/SectionLabel";
+import { LearnMore } from "./ui/LearnMore";
 
 export function Stories() {
   const { open } = useUI();
@@ -15,7 +15,7 @@ export function Stories() {
     <section id="stories" className="relative overflow-hidden bg-forest py-20 text-white sm:py-28 lg:py-32">
       <div aria-hidden="true" className="absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/10" />
       <div className="wrap relative">
-        <div className="mx-auto max-w-[44rem] text-center">
+        <div className="max-w-[44rem]">
           <Reveal><SectionLabel tone="dark">From the field</SectionLabel></Reveal>
           <AnimatedHeading text={"Stories and Updates\nFrom Our *Mission*."} className="h-section mt-5" emClass="text-sun" />
         </div>
@@ -42,18 +42,13 @@ export function Stories() {
                   </p>
                   <h3 className="mt-2 font-serif text-[23px] leading-[1.2]">{s.title}</h3>
                   <p className="mt-2 text-[14.5px] leading-relaxed text-white/65">{s.excerpt}</p>
-                  <span className="mt-auto inline-flex min-h-[44px] items-center gap-2 pt-5 text-[14px] font-bold text-sun">
-                    Read more
-                    <span className="grid h-8 w-8 place-items-center rounded-full ring-1 ring-sun/40 transition-transform duration-500 ease-soft group-hover:rotate-45">
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                  </span>
+                  <span className="mt-auto pt-4"><LearnMore label="Read more" tone="dark" /></span>
                 </div>
               </button>
             </motion.article>
           ))}
         </Stagger>
-        <div className="mt-8 flex justify-center"><SampleNote dark>Stories are sample editorial content.</SampleNote></div>
+        <div className="mt-8"><SampleNote dark>Stories are sample editorial content.</SampleNote></div>
       </div>
     </section>
   );

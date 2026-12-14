@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Info, Loader2 } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, Info, Loader2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { photos, volunteerInterests } from "@/data/site";
 import { useUI } from "@/lib/ui";
@@ -10,9 +10,16 @@ import { MagneticButton } from "./ui/MagneticButton";
 import { Photo } from "./ui/Photo";
 import { Reveal } from "./ui/Reveal";
 import { SectionLabel } from "./ui/SectionLabel";
+import { ClearableInput } from "./ui/ClearableInput";
+import { MorphSelect } from "./ui/MorphSelect";
+import { Checkbox } from "./ui/Checkbox";
+import { SuccessCheck } from "./ui/SuccessCheck";
+import { IconSwap } from "./ui/IconSwap";
+import { useShake } from "./ui/useShake";
+import { centerOf, confettiBurst } from "./ui/confetti";
 
-type Fields = { name: string; email: string; interest: string; message: string };
-const empty: Fields = { name: "", email: "", interest: "", message: "" };
+type Fields = { name: string; email: string; interest: string; message: string; consent: boolean };
+const empty: Fields = { name: "", email: "", interest: "", message: "", consent: false };
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function validate(f: Fields) {
@@ -21,6 +28,7 @@ function validate(f: Fields) {
   if (!emailRe.test(f.email.trim())) e.email = "Please enter a valid email address.";
   if (!f.interest) e.interest = "Choose an area you'd like to help with.";
   if (f.message.length > 600) e.message = "Please keep your message under 600 characters.";
+  if (!f.consent) e.consent = "Please confirm we can contact you about volunteering.";
   return e;
 }
 
@@ -28,8 +36,10 @@ export function VolunteerSection() {
   const { interest, setInterest } = useUI();
   const [f, setF] = useState<Fields>(empty);
   const [touched, setTouched] = useState<Partial<Record<keyof Fields, boolean>>>({});
-  const [status, setStatus] = useState<"idle" | "loading" | "done">("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "sent" | "done">("idle");
   const nameRef = useRef<HTMLInputElement>(null);
+  const [formRef, shake] = useShake<HTMLFormElement>();
+  const doneRef = useRef<HTMLDivElement>(null);
   const errors = validate(f);
 
   // A campaign's "Register interest" pre-selects the area of interest
@@ -43,27 +53,35 @@ export function VolunteerSection() {
 
   const set = (k: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setF((p) => ({ ...p, [k]: e.target.value }));
+  const setVal = <K extends keyof Fields>(k: K) => (v: Fields[K]) => setF((p) => ({ ...p, [k]: v }));
   const blur = (k: keyof Fields) => () => setTouched((t) => ({ ...t, [k]: true }));
   const show = (k: keyof Fields) => touched[k] && errors[k];
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    setTouched({ name: true, email: true, interest: true, message: true });
+    setTouched({ name: true, email: true, interest: true, message: true, consent: true });
     const first = (Object.keys(errors) as (keyof Fields)[])[0];
     if (first) {
+      shake();
       document.getElementById(`v-${first}`)?.focus();
       return;
     }
     setStatus("loading");
-    setTimeout(() => setStatus("done"), 1300); // simulated network delay
+    setTimeout(() => setStatus("sent"), 1100); // simulated network delay
+    setTimeout(() => setStatus("done"), 1700);
   };
 
   const reset = () => { setF(empty); setTouched({}); setStatus("idle"); };
 
+  // Celebrate once the success panel is on screen
+  useEffect(() => {
+    if (status === "done") window.setTimeout(() => confettiBurst(centerOf(doneRef.current)), 250);
+  }, [status]);
+
   const err = (k: keyof Fields) => (
     <AnimatePresence>
       {show(k) && (
-        <motion.p id={`v-${k}-err`} initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-1.5 text-[13px] font-semibold text-[#b42318]">
+        <motion.p id={`v-${k}-err`} initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-1.5 text-[13px] font-semibold text-[#b42318] dark:text-[#ff9b8f]">
           {errors[k]}
         </motion.p>
       )}
@@ -76,11 +94,12 @@ export function VolunteerSection() {
 
   return (
     <section id="volunteer" className="relative overflow-hidden bg-night py-16 sm:py-24 lg:py-32">
-      <Photo id={photos.volunteerBg} alt="" className="!absolute inset-0 h-full w-full" imgClassName="grayscale opacity-45" sizes="100vw" />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-night/40 via-night/20 to-night/60" />
+      <Photo id={photos.volunteerBg} alt="" className="!absolute inset-0 h-full w-full" imgClassName="grayscale" sizes="100vw" />
+      <div aria-hidden="true" className="absolute inset-0 bg-night/55" />
+      <div aria-hidden="true" className="scrim-v absolute inset-0" />
 
       <div className="wrap relative">
-        <Reveal className="mx-auto grid max-w-[1040px] overflow-hidden rounded-[30px] shadow-[0_40px_90px_-40px_rgba(0,0,0,.8)] lg:grid-cols-2" amount={0.15}>
+        <Reveal className="mx-auto grid max-w-[1040px] overflow-hidden rounded-[30px] shadow-[0_40px_90px_-40px_rgb(2_20_15/.85)] lg:grid-cols-2" amount={0.15}>
           <div className="relative overflow-hidden bg-forest p-7 text-white sm:p-10 lg:p-12">
             <div aria-hidden="true" className="absolute -bottom-16 -right-16 h-48 w-48 rounded-tl-full bg-deep" />
             <SectionLabel tone="dark">Join our community of volunteers</SectionLabel>
@@ -102,10 +121,8 @@ export function VolunteerSection() {
           <div className="relative bg-card p-7 sm:p-10 lg:p-12">
             <AnimatePresence mode="wait">
               {status === "done" ? (
-                <motion.div key="done" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="flex h-full flex-col items-start justify-center" role="status">
-                  <motion.span initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.1 }} className="grid h-16 w-16 place-items-center rounded-full bg-sage text-heading">
-                    <CheckCircle2 className="h-8 w-8" />
-                  </motion.span>
+                <motion.div ref={doneRef} key="done" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="flex h-full flex-col items-start justify-center" role="status">
+                  <SuccessCheck size={68} />
                   <h3 className="mt-5 font-serif text-[30px] leading-tight text-heading">Thank you, {f.name.split(" ")[0]}.</h3>
                   <p className="mt-3 text-ink/70">Your details passed validation for <strong>{f.interest}</strong>.</p>
                   <p className="mt-4 flex gap-2 rounded-2xl bg-sun/20 p-4 text-[14px] leading-relaxed text-ink/80">
@@ -117,24 +134,21 @@ export function VolunteerSection() {
                   </button>
                 </motion.div>
               ) : (
-                <motion.form key="form" onSubmit={submit} noValidate initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-4" aria-label="Volunteer registration">
+                <motion.form ref={formRef} key="form" onSubmit={submit} noValidate initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-4" aria-label="Volunteer registration">
                   <h3 className="font-serif text-[26px] text-heading">Volunteer sign-up</h3>
                   <div>
                     <label htmlFor="v-name" className="mb-1.5 block text-[13.5px] font-bold">Full name</label>
-                    <input ref={nameRef} id="v-name" autoComplete="name" className="field" placeholder="Your full name" value={f.name} onChange={set("name")} onBlur={blur("name")} {...aria("name")} />
+                    <ClearableInput ref={nameRef} id="v-name" autoComplete="name" placeholder="Your full name" value={f.name} onValueChange={setVal("name")} onBlur={blur("name")} {...aria("name")} />
                     {err("name")}
                   </div>
                   <div>
                     <label htmlFor="v-email" className="mb-1.5 block text-[13.5px] font-bold">Email address</label>
-                    <input id="v-email" type="email" inputMode="email" autoComplete="email" className="field" placeholder="you@example.com" value={f.email} onChange={set("email")} onBlur={blur("email")} {...aria("email")} />
+                    <ClearableInput id="v-email" type="email" inputMode="email" autoComplete="email" placeholder="you@example.com" value={f.email} onValueChange={setVal("email")} onBlur={blur("email")} {...aria("email")} />
                     {err("email")}
                   </div>
                   <div>
                     <label htmlFor="v-interest" className="mb-1.5 block text-[13.5px] font-bold">Area of interest</label>
-                    <select id="v-interest" className="field appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23064E3B%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:18px] bg-[right_14px_center] bg-no-repeat pr-10" value={f.interest} onChange={set("interest")} onBlur={blur("interest")} {...aria("interest")}>
-                      <option value="">Select an area</option>
-                      {volunteerInterests.map((v) => <option key={v}>{v}</option>)}
-                    </select>
+                    <MorphSelect id="v-interest" value={f.interest} onChange={(v) => setF((p) => ({ ...p, interest: v }))} options={volunteerInterests} placeholder="Select an area" invalid={!!show("interest")} describedBy={show("interest") ? "v-interest-err" : undefined} onBlur={blur("interest")} />
                     {err("interest")}
                   </div>
                   <div>
@@ -144,10 +158,19 @@ export function VolunteerSection() {
                     <textarea id="v-message" rows={3} className="field resize-none" placeholder="Tell us a little about yourself" value={f.message} onChange={set("message")} onBlur={blur("message")} {...aria("message")} />
                     {err("message")}
                   </div>
-                  <MagneticButton type="submit" variant="forest" disabled={status === "loading"} className="w-full">
-                    {status === "loading" ? (<><Loader2 className="h-4 w-4 animate-spin" /> Sending…</>) : "Sign me up"}
+                  <div>
+                    <Checkbox id="v-consent" checked={f.consent} onChange={(v) => { setVal("consent")(v); setTouched((t) => ({ ...t, consent: true })); }} invalid={!!show("consent")} describedBy={show("consent") ? "v-consent-err" : undefined}>
+                      I&rsquo;m happy for the team to contact me about volunteering.
+                    </Checkbox>
+                    {err("consent")}
+                  </div>
+                  <MagneticButton type="submit" variant="forest" disabled={status !== "idle"} className="w-full">
+                    <IconSwap id={status} className="text-[16px]">
+                      {status === "loading" ? <Loader2 className="h-4 w-4 animate-spin" /> : status === "sent" ? <Check className="h-4 w-4 text-sun" strokeWidth={3} /> : <ArrowRight className="h-4 w-4" />}
+                    </IconSwap>
+                    {status === "loading" ? "Sending…" : status === "sent" ? "Received" : "Sign me up"}
                   </MagneticButton>
-                  <p className="text-center text-[12.5px] text-ink/45">Demo form — no data leaves your browser.</p>
+                  <p className="text-center text-[12.5px] font-medium text-ink/45">Demo form — no data leaves your browser.</p>
                 </motion.form>
               )}
             </AnimatePresence>

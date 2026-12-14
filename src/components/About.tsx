@@ -30,7 +30,7 @@ export function About() {
               sizes="(max-width: 1024px) 80vw, 380px"
             />
           </ClipReveal>
-          <Reveal delay={0.5} className="absolute -bottom-6 left-0 rounded-2xl bg-forest px-5 py-4 text-white shadow-xl sm:-left-6">
+          <Reveal delay={0.5} className="absolute -bottom-6 left-0 rounded-2xl bg-forest px-5 py-4 text-white shadow-float sm:-left-6">
             <p className="font-serif text-[24px] italic leading-none text-sun">With, not for.</p>
             <p className="mt-1 text-[12.5px] font-semibold text-white/80">Communities set the priorities</p>
           </Reveal>
@@ -42,7 +42,7 @@ export function About() {
           <Reveal delay={0.15}>
             <p className="mt-6 max-w-[34rem] text-[16.5px] leading-[1.7] text-ink/70">
               {org.legalName} is a nonprofit working alongside rural and urban communities to deliver clean water,
-              nourishing food and quality education. We believe lasting change is built with people, not for them.
+              nourishing food and quality education. We believe lasting change is built <span className="mark font-semibold text-ink">with people, not for them</span>.
             </p>
           </Reveal>
 

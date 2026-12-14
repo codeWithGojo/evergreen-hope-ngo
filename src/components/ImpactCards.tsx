@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, TrendingUp } from "lucide-react";
+import { TrendingUp } from "lucide-react";
+import { LearnMore } from "./ui/LearnMore";
 import { impact } from "@/data/site";
 import { useUI } from "@/lib/ui";
 import { useCarousel } from "@/lib/useCarousel";
@@ -48,7 +49,7 @@ export function ImpactCards() {
                   <button
                     type="button"
                     onClick={() => open({ kind: "detail", item })}
-                    className="flex h-full w-full flex-col rounded-[26px] p-3 text-left"
+                    className="group flex h-full w-full flex-col rounded-[26px] p-3 text-left"
                     aria-label={`Learn more about ${item.title}`}
                   >
                     <div className="relative overflow-hidden rounded-[20px]">
@@ -62,13 +63,11 @@ export function ImpactCards() {
                     <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
                       <h3 className="font-serif text-[24px] leading-tight text-heading">{item.title}</h3>
                       <p className="mt-2 text-[14.5px] leading-relaxed text-ink/65">{item.text}</p>
-                      <div className="mt-auto flex items-center justify-between gap-3 pt-6">
-                        <span className="inline-flex items-center gap-2 rounded-full bg-sage px-3 py-2 text-[13px] font-bold text-heading">
+                      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
+                        <span className="btn-nowrap inline-flex items-center gap-2 rounded-full bg-sage px-3 py-2 text-[13px] font-bold text-heading">
                           <TrendingUp className="h-4 w-4" aria-hidden="true" /> {item.indicator}
                         </span>
-                        <span className="grid h-11 w-11 flex-none place-items-center rounded-full bg-forest text-sun transition-transform duration-500 ease-soft group-hover:rotate-45 [.tilt.is-active_&]:rotate-45">
-                          <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
-                        </span>
+                        <LearnMore />
                       </div>
                     </div>
                   </button>

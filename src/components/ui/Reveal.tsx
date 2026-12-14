@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { useLowMotion } from "@/lib/perf";
+import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -9,7 +10,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function Reveal({
   children, delay = 0, y = 26, x = 0, className, amount = 0.25,
 }: { children?: ReactNode; delay?: number; y?: number; x?: number; className?: string; amount?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = useLowMotion();
   return (
     <motion.div
       className={className}
@@ -34,7 +35,7 @@ export const staggerChild: Variants = {
 
 /** Stagger container: children should be <motion.* variants={staggerChild}>. */
 export function Stagger({ children, className, amount = 0.2 }: { children: ReactNode; className?: string; amount?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = useLowMotion();
   return (
     <motion.div
       className={className}
@@ -51,7 +52,7 @@ export function Stagger({ children, className, amount = 0.2 }: { children: React
 /** Image clip reveal — wipes the frame open from the bottom.
  *  The outer wrapper (never clipped) is observed so the reveal reliably triggers. */
 export function ClipReveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = useLowMotion();
   return (
     <motion.div className={className} initial={reduce ? "show" : "hidden"} whileInView="show" viewport={{ once: true, amount: 0.25 }}>
       <motion.div

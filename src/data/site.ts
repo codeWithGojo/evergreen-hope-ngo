@@ -213,6 +213,8 @@ export type Campaign = Detail & {
   volunteers: number;
   interest: string;
   status: "Open" | "Upcoming";
+  /** ISO date the campaign closes — drives the "closes in N days" urgency label */
+  closes: string;
   text: string;
 };
 
@@ -231,6 +233,7 @@ export const campaigns: Campaign[] = [
     volunteers: 20,
     interest: "Clean water projects",
     status: "Open",
+    closes: "2027-01-15",
     body: [
       "This campaign funds drilling, a hand pump and a covered storage tank for a village that currently relies on an open stream.",
       "Volunteers help with community mapping, hygiene workshops and committee training.",
@@ -250,6 +253,7 @@ export const campaigns: Campaign[] = [
     volunteers: 40,
     interest: "Food distribution",
     status: "Open",
+    closes: "2026-12-31",
     body: [
       "Each parcel covers staple grains, legumes, oil and fortified flour for a family of five for two weeks.",
       "Volunteers are needed for packing days, delivery routes and registration desks.",
@@ -269,6 +273,7 @@ export const campaigns: Campaign[] = [
     volunteers: 25,
     interest: "Teaching & tutoring",
     status: "Upcoming",
+    closes: "2027-03-01",
     body: [
       "Kits are assembled with local suppliers to support the local economy.",
       "Volunteers can join distribution days or run reading sessions during the first weeks of term.",
@@ -328,6 +333,7 @@ export const footerLinks = {
     { label: "Make a donation", href: "#donate" },
     { label: "Volunteer", href: "#volunteer" },
     { label: "Campaigns", href: "#campaigns" },
+    { label: "Meet the team", href: "#team" },
     { label: "Newsletter", href: "#newsletter" },
   ],
 };
@@ -357,4 +363,14 @@ export const gallery: GalleryItem[] = [
   { id: "photo-1666281269793-da06484657e8", category: "Education", title: "Adult literacy circle", place: "Women's group", alt: "A group of women holding books" },
   { id: "photo-1612139776934-02378cdb1ccd", category: "Water", title: "Life by the river", place: "River community", alt: "Children and adults standing together in shallow water" },
   { id: "photo-1599059813005-11265ba4b4ce", category: "Community", title: "Sorting donated goods", place: "Warehouse", alt: "Volunteers sorting canned food donations" },
+];
+
+/** SAMPLE team — placeholder people and roles. Replace with the real team (and photos) before launch. */
+export type TeamMember = { name: string; role: string; bio: string; initials: string; tone: 0 | 1 | 2 | 3 };
+export const team: TeamMember[] = [
+  { name: "Ada Okafor", role: "Executive Director", bio: "Leads strategy and keeps every programme accountable to the communities it serves.", initials: "AO", tone: 0 },
+  { name: "Tunde Bello", role: "Water Programmes Lead", bio: "Civil engineer who has mapped, drilled and handed over water points across the region.", initials: "TB", tone: 1 },
+  { name: "Ngozi Eze", role: "Education Coordinator", bio: "Former teacher who designs the school-kit and reading-circle programmes.", initials: "NE", tone: 2 },
+  { name: "Musa Garba", role: "Food Security Lead", bio: "Works with farmer groups on seed, storage and lean-season relief.", initials: "MG", tone: 3 },
+  { name: "Chioma Nwosu", role: "Volunteer Manager", bio: "Recruits, trains and looks after every volunteer from first day to last.", initials: "CN", tone: 1 },
 ];

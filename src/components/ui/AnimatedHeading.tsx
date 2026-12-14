@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { useLowMotion } from "@/lib/perf";
+import { motion, type Variants } from "framer-motion";
 import { createElement, Fragment } from "react";
 
 const word: Variants = {
@@ -16,7 +17,7 @@ const word: Variants = {
 export function AnimatedHeading({
   text, as = "h2", className = "", emClass = "", immediate = false, delay = 0,
 }: { text: string; as?: "h1" | "h2" | "h3"; className?: string; emClass?: string; immediate?: boolean; delay?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = useLowMotion();
   const lines = text.split("\n");
   let i = 0;
   let inEm = false; // supports multi-word *italic phrases*

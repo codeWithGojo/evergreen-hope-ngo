@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useLowMotion } from "@/lib/perf";
+import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import type { GalleryItem } from "@/data/site";
@@ -10,7 +11,7 @@ import { Photo } from "./ui/Photo";
 export function GalleryViewer({ items, start }: { items: GalleryItem[]; start: number }) {
   const [i, setI] = useState(start);
   const [dir, setDir] = useState(0);
-  const reduce = useReducedMotion();
+  const reduce = useLowMotion();
   const go = useCallback((d: number) => { setDir(d); setI((p) => (p + d + items.length) % items.length); }, [items.length]);
 
   useEffect(() => {
@@ -72,7 +73,7 @@ export function GalleryViewer({ items, start }: { items: GalleryItem[]; start: n
           </button>
         ))}
       </div>
-      <p className="px-6 pb-2 text-[12px] text-ink/45 sm:px-8">Sample captions. Swipe or use ← → to browse.</p>
+      <p className="px-6 pb-2 text-[12px] font-medium text-ink/45 sm:px-8">Sample captions. Swipe or use ← → to browse.</p>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { useLowMotion } from "@/lib/perf";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { Heart } from "lucide-react";
 import { useEffect, useState } from "react";
 import { navLinks } from "@/data/site";
@@ -13,17 +14,31 @@ import { ThemeToggle } from "./ui/ThemeToggle";
 export function Navbar() {
   const { menuOpen, setMenuOpen } = useUI();
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [active, setActive] = useState("#home");
-  const reduce = useReducedMotion();
+  const reduce = useLowMotion();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.3 });
 
+  // Header dissolves away while scrolling down and returns on any upward scroll
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    let last = window.scrollY;
+    let ticking = false;
+    const update = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (y < 140) setHidden(false);
+      else if (y > last + 6) setHidden(true);
+      else if (y < last - 6) setHidden(false);
+      last = y;
+      ticking = false;
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+  const away = hidden && !menuOpen;
 
   // Highlight the nav link for the section in view
   useEffect(() => {
@@ -40,10 +55,11 @@ export function Navbar() {
     <>
       <motion.header
         initial={reduce ? false : { y: -24, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        animate={away ? { y: "-110%", opacity: 0 } : { y: 0, opacity: 1 }}
+        transition={{ duration: away ? 0.45 : 0.55, ease: [0.22, 1, 0.36, 1] }}
+        onFocusCapture={() => setHidden(false)}
         className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,box-shadow] duration-500 ${
-          scrolled || menuOpen ? "bg-deep/95 shadow-[0_10px_30px_-20px_rgba(0,0,0,.6)]" : "bg-transparent"
+          scrolled || menuOpen ? "bg-deep/95 shadow-float" : "bg-transparent"
         }`}
       >
         <nav aria-label="Main" className="wrap flex h-[68px] items-center justify-between gap-4 lg:h-[78px]">

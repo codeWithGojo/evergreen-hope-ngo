@@ -11,7 +11,7 @@ export function Statistics() {
   return (
     <section aria-label="Impact statistics" className="relative z-10 -mt-20 sm:-mt-24">
       <div className="wrap">
-        <Stagger className="grid grid-cols-2 overflow-hidden rounded-[28px] bg-ivory shadow-[0_30px_70px_-35px_rgba(4,41,31,.55)] ring-1 ring-ink/5 lg:grid-cols-4">
+        <Stagger className="grid grid-cols-2 overflow-hidden rounded-[28px] bg-ivory shadow-lift ring-1 ring-ink/5 lg:grid-cols-4">
           {stats.map((s, i) => (
             <motion.div
               key={s.label}

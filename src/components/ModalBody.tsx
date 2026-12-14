@@ -71,7 +71,7 @@ export function ModalBody({ state }: { state: Exclude<ModalState, null> }) {
         <h2 className="mt-3 font-serif text-[30px] leading-[1.08] text-heading">{item.title}</h2>
 
         {isCampaign && (
-          <div className="mt-4 grid grid-cols-3 gap-2 text-[13px]">
+          <div className="mt-4 grid grid-cols-3 gap-2 text-[13px] font-medium">
             {[
               { I: CalendarDays, v: state.item.date },
               { I: MapPin, v: state.item.location },

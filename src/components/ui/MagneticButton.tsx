@@ -4,9 +4,9 @@ import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useRef, type ReactNode, type MouseEvent } from "react";
 
 const styles = {
-  sun: "bg-sun text-onsun hover:bg-[#ffd43b] shadow-[0_10px_30px_-12px_rgba(245,197,24,.7)]",
+  sun: "bg-sun text-onsun hover:bg-[#ffd43b] shadow-sun",
   light: "border border-white/35 text-white hover:bg-card hover:text-heading",
-  forest: "bg-forest text-white hover:bg-deep shadow-[0_12px_30px_-14px_rgba(6,78,59,.8)]",
+  forest: "bg-forest text-white hover:bg-deep shadow-float",
   outline: "border border-heading/30 text-heading hover:bg-forest hover:text-white",
   white: "bg-card text-heading hover:bg-ivory",
 } as const;
@@ -36,7 +36,7 @@ export function MagneticButton({ children, variant = "sun", href, onClick, type 
   };
   const leave = () => { x.set(0); y.set(0); };
 
-  const cls = `group relative inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[15px] font-bold tracking-[-0.005em] transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-60 ${styles[variant]} ${className}`;
+  const cls = `btn-nowrap group relative inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[15px] font-bold tracking-[-0.005em] transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-60 ${styles[variant]} ${className}`;
   const common = {
     ref: ref as never,
     style: { x, y },

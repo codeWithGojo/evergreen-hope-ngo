@@ -1,13 +1,14 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useLowMotion } from "@/lib/perf";
+import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 
 /** Accessible modal: bottom sheet on phones, centred dialog on larger screens. */
 export function Modal({ open, onClose, label, children, wide = false }: { open: boolean; onClose: () => void; label: string; children: ReactNode; wide?: boolean }) {
   const panel = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useLowMotion();
 
   useEffect(() => {
     if (!open) return;
@@ -52,7 +53,7 @@ export function Modal({ open, onClose, label, children, wide = false }: { open: 
             role="dialog"
             aria-modal="true"
             aria-label={label}
-            className={`relative max-h-[92dvh] w-full overflow-y-auto overscroll-contain rounded-t-[28px] bg-ivory pb-[max(20px,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-[28px] ${wide ? "sm:max-w-[920px]" : "sm:max-w-[560px]"}`}
+            className={`relative max-h-[92svh] w-full overflow-y-auto overscroll-contain rounded-t-[28px] bg-ivory pb-[max(20px,env(safe-area-inset-bottom))] shadow-[0_-20px_60px_-20px_rgb(4_39_30/.5)] sm:rounded-[28px] ${wide ? "sm:max-w-[920px]" : "sm:max-w-[560px]"}`}
             initial={reduce ? { opacity: 0 } : { y: "100%", opacity: 0.6 }}
             animate={{ y: 0, opacity: 1 }}
             exit={reduce ? { opacity: 0 } : { y: "100%", opacity: 0 }}
@@ -64,7 +65,7 @@ export function Modal({ open, onClose, label, children, wide = false }: { open: 
             <button
               onClick={onClose}
               aria-label="Close dialog"
-              className="absolute right-3 top-3 z-20 grid h-11 w-11 place-items-center rounded-full bg-card/90 text-ink shadow-sm transition hover:rotate-90 hover:bg-card"
+              className="absolute right-3 top-3 z-20 grid h-11 w-11 place-items-center rounded-full bg-card/90 text-ink shadow-float transition hover:rotate-90 hover:bg-card"
             >
               <X className="h-5 w-5" />
             </button>

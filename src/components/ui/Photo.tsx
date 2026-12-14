@@ -3,20 +3,30 @@
 import { useEffect, useRef, useState } from "react";
 import { img } from "@/data/site";
 
-/** Responsive, lazy photo with an on-brand fallback if the image cannot load. */
+/**
+ * Responsive, lazy photo.
+ * While loading it shows a shimmering skeleton; once decoded the image reveals
+ * (fade + gentle settle from 1.04 scale). If the image can't load, an on-brand
+ * fallback panel replaces it.
+ */
 export function Photo({
   id, alt, className = "", sizes = "(max-width: 768px) 90vw, 33vw", priority = false, imgClassName = "",
 }: { id: string; alt: string; className?: string; sizes?: string; priority?: boolean; imgClassName?: string }) {
-  const [failed, setFailed] = useState(false);
+  const [state, setState] = useState<"loading" | "loaded" | "failed">("loading");
   const ref = useRef<HTMLImageElement>(null);
-  // Catch images that failed before React hydrated (onError would have been missed)
+
+  // Catch images that finished (or failed) before React hydrated
   useEffect(() => {
     const el = ref.current;
-    if (el && el.complete && el.naturalWidth === 0) setFailed(true);
+    if (el?.complete) setState(el.naturalWidth > 0 ? "loaded" : "failed");
   }, []);
+
   return (
-    <div className={`relative overflow-hidden bg-forest/20 ${failed ? "img-fallback" : ""} ${className}`}>
-      {!failed && (
+    <div
+      className={`relative overflow-hidden ${state === "loading" ? "skeleton" : ""} ${state === "failed" ? "img-fallback" : ""} ${className}`}
+      aria-busy={state === "loading"}
+    >
+      {state !== "failed" && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           ref={ref}
@@ -27,11 +37,14 @@ export function Photo({
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
           decoding="async"
-          onError={() => setFailed(true)}
-          className={`absolute inset-0 h-full w-full object-cover ${imgClassName}`}
+          onLoad={() => setState("loaded")}
+          onError={() => setState("failed")}
+          className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 ease-soft ${
+            state === "loaded" ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"
+          } ${imgClassName}`}
         />
       )}
-      {failed && <span className="sr-only">{alt}</span>}
+      {state === "failed" && <span className="sr-only">{alt}</span>}
     </div>
   );
 }

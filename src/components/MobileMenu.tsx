@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useLowMotion } from "@/lib/perf";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Heart, Mail } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { navLinks, org, socials } from "@/data/site";
@@ -9,7 +10,7 @@ import { SocialIcon } from "./ui/Icon";
 
 export function MobileMenu() {
   const { menuOpen, setMenuOpen } = useUI();
-  const reduce = useReducedMotion();
+  const reduce = useLowMotion();
   const first = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
@@ -38,7 +39,7 @@ export function MobileMenu() {
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          className="fixed inset-0 z-40 flex flex-col bg-deep px-5 pb-[max(24px,env(safe-area-inset-bottom))] pt-[calc(88px+env(safe-area-inset-top))] text-white lg:hidden"
+          className="fixed inset-x-0 top-0 z-40 flex h-[100svh] flex-col bg-deep px-5 pb-[max(24px,env(safe-area-inset-bottom))] pt-[calc(88px+env(safe-area-inset-top))] text-white lg:hidden"
           initial={reduce ? { opacity: 0 } : { clipPath: "circle(0% at calc(100% - 44px) 34px)" }}
           animate={reduce ? { opacity: 1 } : { clipPath: "circle(150% at calc(100% - 44px) 34px)" }}
           exit={reduce ? { opacity: 0 } : { clipPath: "circle(0% at calc(100% - 44px) 34px)" }}

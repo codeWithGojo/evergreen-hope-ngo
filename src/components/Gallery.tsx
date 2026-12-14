@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
+import { useLowMotion } from "@/lib/perf";
+import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { Expand, MapPin } from "lucide-react";
 import { useMemo, useState } from "react";
 import { gallery, galleryCategories } from "@/data/site";
@@ -15,7 +16,7 @@ type Cat = (typeof galleryCategories)[number];
 /** "Our work in pictures": filterable masonry gallery that opens a swipeable viewer. */
 export function Gallery() {
   const { open } = useUI();
-  const reduce = useReducedMotion();
+  const reduce = useLowMotion();
   const [cat, setCat] = useState<Cat>("All");
   const items = useMemo(() => (cat === "All" ? gallery : gallery.filter((g) => g.category === cat)), [cat]);
 
@@ -49,7 +50,7 @@ export function Gallery() {
                       className={`relative min-h-[44px] flex-none rounded-full px-4 text-[14px] font-bold transition-colors ${on ? "text-white" : "text-ink/70 ring-1 ring-ink/15 hover:text-heading"}`}
                     >
                       {on && <motion.span layoutId="gallery-pill" className="absolute inset-0 -z-0 rounded-full bg-forest" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
-                      <span className="relative">{c} <span className={`ml-0.5 text-[12px] ${on ? "text-sun" : "text-ink/40"}`}>{count}</span></span>
+                      <span className="relative">{c} <span className={`ml-0.5 text-[12px] font-medium ${on ? "text-sun" : "text-ink/40"}`}>{count}</span></span>
                     </button>
                   );
                 })}
@@ -89,7 +90,7 @@ export function Gallery() {
                   <span className="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
                     <span className="text-[11.5px] font-bold text-sun">{g.category}</span>
                     <span className="mt-0.5 block font-serif text-[16px] leading-tight sm:text-[19px]">{g.title}</span>
-                    <span className="mt-1 hidden items-center gap-1 text-[12px] text-white/70 sm:flex"><MapPin className="h-3.5 w-3.5" aria-hidden="true" />{g.place}</span>
+                    <span className="mt-1 hidden items-center gap-1 text-[12px] font-medium text-white/70 sm:flex"><MapPin className="h-3.5 w-3.5" aria-hidden="true" />{g.place}</span>
                   </span>
                 </button>
               </motion.li>

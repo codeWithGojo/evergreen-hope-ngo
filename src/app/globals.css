@@ -4,21 +4,25 @@
 
 /* ── Theme tokens (RGB channels) ──────────────────────────────── */
 :root {
-  --c-ivory: 255 253 243;   /* #FFFDF3 page */
-  --c-cream: 248 246 234;   /* #F8F6EA alt band */
-  --c-sage: 220 235 226;    /* #DCEBE2 chips */
-  --c-ink: 21 33 29;        /* #15211D text */
-  --c-card: 255 255 255;    /* cards & forms */
-  --c-heading: 6 78 59;     /* #064E3B headings */
+  --c-ivory: 250 253 252;
+  --c-cream: 240 247 245;
+  --c-sage: 215 234 229;
+  --c-ink: 18 33 29;
+  --c-card: 254 255 254;
+  --c-heading: 6 76 57;
+  --font-serif: "Playfair Display";
+  --shadow-tint: 4 39 30;
   color-scheme: light;
 }
 .dark {
-  --c-ivory: 9 22 18;
-  --c-cream: 12 28 23;
-  --c-sage: 24 56 45;
-  --c-ink: 230 238 233;
-  --c-card: 17 34 28;
-  --c-heading: 167 221 195;
+  --c-ivory: 8 20 17;
+  --c-cream: 12 26 23;
+  --c-sage: 29 58 50;
+  --c-ink: 228 236 234;
+  --c-card: 16 33 28;
+  --c-heading: 166 221 207;
+  --font-serif: "Fraunces";
+  --shadow-tint: 0 8 6;
   color-scheme: dark;
 }
 /* Smooth cross-fade when switching themes (added briefly by ThemeToggle) */
@@ -35,6 +39,7 @@
   }
   body {
     @apply bg-ivory font-sans text-ink antialiased;
+    font-weight: 450;
     overflow-x: clip;
     text-rendering: optimizeLegibility;
   }
@@ -42,6 +47,7 @@
   :focus-visible { outline: 2px solid #f5c518; outline-offset: 3px; border-radius: 6px; }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
+  small { font-weight: 600; }
   img { max-width: 100%; }
 }
 
@@ -50,6 +56,8 @@
   .eyebrow { @apply inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[12.5px] font-semibold; }
   .h-section { @apply font-serif text-[34px] leading-[1.06] tracking-[-0.01em] sm:text-[44px] lg:text-[52px]; }
   .no-scrollbar { scrollbar-width: none; }
+  /* Buttons never wrap their label */
+  .btn-nowrap, .btn-nowrap * { white-space: nowrap; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .snap-row { @apply no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain; scroll-padding-inline: 20px; }
   .field {
@@ -88,12 +96,77 @@
 /* image failure fallback */
 .img-fallback {
   background:
-    radial-gradient(circle at 30% 30%, rgba(245,197,24,.35), transparent 50%),
-    linear-gradient(135deg, #0b5a45, #063b30);
+    radial-gradient(circle at 30% 30%, rgba(245,197,24,.3), transparent 55%),
+    linear-gradient(135deg, #0a6b51, #063a2c);
 }
+
+/* ── Eased gradients (stops follow an ease-out curve → no visible banding edge) ── */
+.scrim-b {
+  background-image: linear-gradient(to top,
+    rgb(4 39 30 / .88) 0%, rgb(4 39 30 / .8) 12%, rgb(4 39 30 / .66) 24%, rgb(4 39 30 / .5) 36%,
+    rgb(4 39 30 / .34) 48%, rgb(4 39 30 / .2) 60%, rgb(4 39 30 / .1) 72%, rgb(4 39 30 / .04) 84%, rgb(4 39 30 / 0) 100%);
+}
+.scrim-v {
+  background-image: linear-gradient(to bottom,
+    rgb(4 39 30 / .55) 0%, rgb(4 39 30 / .42) 15%, rgb(4 39 30 / .32) 30%, rgb(4 39 30 / .28) 50%,
+    rgb(4 39 30 / .32) 70%, rgb(4 39 30 / .45) 85%, rgb(4 39 30 / .7) 100%);
+}
+
+/* ── Highlight that sticks out past the text ─────────────────── */
+.mark {
+  position: relative; white-space: nowrap; z-index: 0;
+}
+.mark::before {
+  content: ""; position: absolute; z-index: -1;
+  left: -0.18em; right: -0.22em; bottom: 0.04em; height: 0.46em;
+  background: #F5C518; border-radius: 0.2em 0.35em 0.25em 0.4em;
+  transform: rotate(-1.2deg) scaleX(var(--mark, 1)); transform-origin: left center;
+  transition: transform .9s cubic-bezier(.22,1,.36,1) .25s;
+}
+.mark.mark-on-dark::before { opacity: .9; }
+.dark .mark:not(.mark-on-dark)::before { opacity: .38; }
+[data-mark="off"] .mark::before { --mark: 0; }
+
+/* ── Shimmer text ────────────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(100deg, currentColor 0%, currentColor 40%, #F5C518 50%, currentColor 60%, currentColor 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: shimmer 3.2s cubic-bezier(.45,0,.55,1) infinite;
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+
+/* ── Skeleton loader ─────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(100deg, rgb(var(--c-sage) / .7) 20%, rgb(var(--c-sage) / .35) 40%, rgb(var(--c-sage) / .7) 60%) rgb(var(--c-sage) / .6);
+  background-size: 220% 100%;
+  animation: skeleton 1.3s ease-in-out infinite;
+}
+@keyframes skeleton { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+
+/* ── Error shake ─────────────────────────────────────────────── */
+.shake { animation: shake .42s cubic-bezier(.36,.07,.19,.97) both; }
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px,0,0); }
+  20%, 80% { transform: translate3d(3px,0,0); }
+  30%, 50%, 70% { transform: translate3d(-6px,0,0); }
+  40%, 60% { transform: translate3d(6px,0,0); }
+}
+
+/* ── Hanging quotation marks ─────────────────────────────────── */
+.hang { hanging-punctuation: first; }
+.hang-q { margin-left: -0.42em; }
+@supports (hanging-punctuation: first) { .hang-q { margin-left: 0; } }
+
+/* ── Lite mode: applied automatically when the frame rate would fall below 24fps ── */
+.lite .shimmer { animation: none; -webkit-text-fill-color: currentColor; background: none; }
+.lite .skeleton { animation: none; }
+.lite .tilt, .lite .tilt .tilt-img { transform: none !important; }
+.lite .tilt::after { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .tilt, .tilt .tilt-img { transform: none !important; }
+  .shimmer { -webkit-text-fill-color: currentColor; background: none; }
 }
