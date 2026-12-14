@@ -6,8 +6,8 @@ export function CarouselControls({
   progress, index, count, prev, next, dark = false, label,
 }: { progress: number; index: number; count: number; prev: () => void; next: () => void; dark?: boolean; label: string }) {
   const btn = dark
-    ? "bg-white/10 text-white ring-1 ring-white/20 hover:bg-sun hover:text-ink"
-    : "bg-white text-forest ring-1 ring-ink/10 hover:bg-forest hover:text-white";
+    ? "bg-white/10 text-white ring-1 ring-white/20 hover:bg-sun hover:text-onsun"
+    : "bg-card text-heading ring-1 ring-ink/10 hover:bg-forest hover:text-white";
   return (
     <div className="flex items-center gap-4">
       <div className={`relative h-[3px] flex-1 overflow-hidden rounded-full ${dark ? "bg-white/15" : "bg-ink/10"}`} aria-hidden="true">

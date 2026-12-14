@@ -2,6 +2,30 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Theme tokens (RGB channels) ──────────────────────────────── */
+:root {
+  --c-ivory: 255 253 243;   /* #FFFDF3 page */
+  --c-cream: 248 246 234;   /* #F8F6EA alt band */
+  --c-sage: 220 235 226;    /* #DCEBE2 chips */
+  --c-ink: 21 33 29;        /* #15211D text */
+  --c-card: 255 255 255;    /* cards & forms */
+  --c-heading: 6 78 59;     /* #064E3B headings */
+  color-scheme: light;
+}
+.dark {
+  --c-ivory: 9 22 18;
+  --c-cream: 12 28 23;
+  --c-sage: 24 56 45;
+  --c-ink: 230 238 233;
+  --c-card: 17 34 28;
+  --c-heading: 167 221 195;
+  color-scheme: dark;
+}
+/* Smooth cross-fade when switching themes (added briefly by ThemeToggle) */
+.theme-anim, .theme-anim *, .theme-anim *::before, .theme-anim *::after {
+  transition: background-color .45s ease, border-color .45s ease, color .3s ease, fill .3s ease !important;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -29,9 +53,9 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .snap-row { @apply no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain; scroll-padding-inline: 20px; }
   .field {
-    @apply w-full rounded-xl border border-ink/15 bg-white px-4 py-3.5 text-[16px] text-ink outline-none transition duration-300 placeholder:text-ink/40;
+    @apply w-full rounded-xl border border-ink/15 bg-card px-4 py-3.5 text-[16px] text-ink outline-none transition duration-300 placeholder:text-ink/40;
   }
-  .field:focus { border-color: #064e3b; box-shadow: 0 0 0 4px rgba(6, 78, 59, 0.12); }
+  .field:focus { border-color: rgb(var(--c-heading)); box-shadow: 0 0 0 4px rgb(var(--c-heading) / 0.15); }
   .field[aria-invalid="true"] { border-color: #b42318; box-shadow: 0 0 0 4px rgba(180, 35, 24, 0.1); }
 }
 

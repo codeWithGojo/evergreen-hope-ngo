@@ -5,6 +5,7 @@ import { Statistics } from "@/components/Statistics";
 import { About } from "@/components/About";
 import { ProblemSection } from "@/components/ProblemSection";
 import { ImpactCards } from "@/components/ImpactCards";
+import { Gallery } from "@/components/Gallery";
 import { DonationSection } from "@/components/DonationSection";
 import { VolunteerSection } from "@/components/VolunteerSection";
 import { Testimonials } from "@/components/Testimonials";
@@ -24,6 +25,7 @@ export default function Home() {
         <About />
         <ProblemSection />
         <ImpactCards />
+        <Gallery />
         <DonationSection />
         <VolunteerSection />
         <Testimonials />

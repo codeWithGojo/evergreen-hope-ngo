@@ -19,11 +19,11 @@ export function Campaigns() {
   const c = useCarousel(campaigns.length);
 
   return (
-    <section id="campaigns" className="bg-white py-20 sm:py-28 lg:py-32">
+    <section id="campaigns" className="bg-card py-20 sm:py-28 lg:py-32">
       <div className="wrap">
         <div className="mx-auto max-w-[44rem] text-center">
           <Reveal><SectionLabel>Upcoming campaigns</SectionLabel></Reveal>
-          <AnimatedHeading text={"*Join us* in feeding hope\nand fighting hunger."} className="h-section mt-5 text-forest" />
+          <AnimatedHeading text={"*Join us* in feeding hope\nand fighting hunger."} className="h-section mt-5 text-heading" />
         </div>
 
         <Stagger amount={0.1}>
@@ -45,12 +45,12 @@ export function Campaigns() {
                         <Photo id={item.image} alt={item.alt} className="aspect-[4/3] w-full" sizes="(max-width: 640px) 80vw, 400px" />
                       </div>
                       <div className="absolute inset-x-3 top-3 flex flex-wrap gap-2 text-[12px] font-bold">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-forest"><CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />{item.date}</span>
-                        <span className={`rounded-full px-2.5 py-1 ${item.status === "Open" ? "bg-sun text-ink" : "bg-night/80 text-white"}`}>{item.status}</span>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-card/95 px-2.5 py-1 text-heading"><CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />{item.date}</span>
+                        <span className={`rounded-full px-2.5 py-1 ${item.status === "Open" ? "bg-sun text-onsun" : "bg-night/80 text-white"}`}>{item.status}</span>
                       </div>
                     </div>
                     <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
-                      <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-sage/80"><MapPin className="h-3.5 w-3.5" aria-hidden="true" />{item.location}</p>
+                      <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-mint/80"><MapPin className="h-3.5 w-3.5" aria-hidden="true" />{item.location}</p>
                       <h3 className="mt-1.5 font-serif text-[24px] leading-tight text-sun">{item.title}</h3>
                       <p className="mt-2 text-[14.5px] leading-relaxed text-white/75">{item.text}</p>
 
@@ -76,7 +76,7 @@ export function Campaigns() {
                         <button
                           type="button"
                           onClick={() => open({ kind: "campaign", item })}
-                          className="inline-flex min-h-[44px] flex-none items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-4 text-[14px] font-bold text-forest transition hover:bg-sun hover:text-ink active:scale-95"
+                          className="inline-flex min-h-[44px] flex-none items-center gap-1.5 whitespace-nowrap rounded-full bg-card px-4 text-[14px] font-bold text-heading transition hover:bg-sun hover:text-onsun active:scale-95"
                           aria-label={`Learn more about ${item.title}`}
                         >
                           Learn more <ArrowUpRight className="h-4 w-4" />

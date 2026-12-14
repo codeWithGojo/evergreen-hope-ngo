@@ -23,8 +23,8 @@ export function NewsletterForm({ dark = false, compact = false }: { dark?: boole
 
   if (state === "done")
     return (
-      <motion.div role="status" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={`flex gap-3 rounded-2xl p-4 text-[14px] leading-relaxed ${dark ? "bg-white/10 text-white/85" : "bg-white text-ink/80"}`}>
-        <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-sun text-ink"><Check className="h-4 w-4" strokeWidth={3} /></span>
+      <motion.div role="status" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={`flex gap-3 rounded-2xl p-4 text-[14px] leading-relaxed ${dark ? "bg-white/10 text-white/85" : "bg-card text-ink/80"}`}>
+        <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-sun text-onsun"><Check className="h-4 w-4" strokeWidth={3} /></span>
         <span>
           <strong>Simulated response.</strong> Your email passed validation, but this demo isn&rsquo;t connected to a mailing
           service, so you have not been subscribed.{" "}
@@ -53,7 +53,7 @@ export function NewsletterForm({ dark = false, compact = false }: { dark?: boole
           type="submit"
           disabled={state === "loading"}
           aria-label={compact ? "Subscribe" : undefined}
-          className={`inline-flex min-h-[48px] flex-none items-center justify-center gap-2 rounded-full bg-sun font-bold text-ink transition hover:bg-[#ffd43b] active:scale-95 disabled:opacity-70 ${compact ? "w-12" : "px-6"}`}
+          className={`inline-flex min-h-[48px] flex-none items-center justify-center gap-2 rounded-full bg-sun font-bold text-onsun transition hover:bg-[#ffd43b] active:scale-95 disabled:opacity-70 ${compact ? "w-12" : "px-6"}`}
         >
           {state === "loading" ? <Loader2 className="h-4 w-4 animate-spin" /> : compact ? <ArrowRight className="h-4 w-4" /> : <>Subscribe <ArrowRight className="h-4 w-4" /></>}
         </button>

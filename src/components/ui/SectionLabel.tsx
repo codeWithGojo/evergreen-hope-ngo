@@ -1,7 +1,7 @@
 export function SectionLabel({ children, tone = "light" }: { children: React.ReactNode; tone?: "light" | "dark" | "sun" }) {
   const t = {
-    light: "bg-sage text-forest",
-    dark: "bg-white/10 text-sage ring-1 ring-white/15",
+    light: "bg-sage text-heading",
+    dark: "bg-white/10 text-mint ring-1 ring-white/15",
     sun: "bg-sun/20 text-ink",
   }[tone];
   return (

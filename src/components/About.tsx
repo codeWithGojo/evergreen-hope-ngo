@@ -11,7 +11,7 @@ import { SectionLabel } from "./ui/SectionLabel";
 
 export function About() {
   return (
-    <section id="about" className="bg-white py-20 sm:py-28 lg:py-32">
+    <section id="about" className="bg-card py-20 sm:py-28 lg:py-32">
       <div className="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         {/* Portrait with geometric shapes */}
         <div className="relative mx-auto w-full max-w-[460px]">
@@ -38,7 +38,7 @@ export function About() {
 
         <div>
           <Reveal><SectionLabel>Who we are</SectionLabel></Reveal>
-          <AnimatedHeading text={"A Passion for Creating\n*Lasting* Change."} className="h-section mt-5 text-forest" />
+          <AnimatedHeading text={"A Passion for Creating\n*Lasting* Change."} className="h-section mt-5 text-heading" />
           <Reveal delay={0.15}>
             <p className="mt-6 max-w-[34rem] text-[16.5px] leading-[1.7] text-ink/70">
               {org.legalName} is a nonprofit working alongside rural and urban communities to deliver clean water,
@@ -53,7 +53,7 @@ export function About() {
                 variants={staggerChild}
                 className="group flex gap-4 rounded-2xl p-4 ring-1 ring-ink/10 transition-colors duration-300 hover:bg-cream"
               >
-                <span className="grid h-11 w-11 flex-none place-items-center rounded-full bg-sage text-forest transition-colors duration-300 group-hover:bg-forest group-hover:text-sun">
+                <span className="grid h-11 w-11 flex-none place-items-center rounded-full bg-sage text-heading transition-colors duration-300 group-hover:bg-forest group-hover:text-sun">
                   <Icon name={p.icon} className="h-5 w-5" />
                 </span>
                 <div>
@@ -65,7 +65,7 @@ export function About() {
           </Stagger>
 
           <Reveal delay={0.2}>
-            <a href="#work" className="group mt-8 inline-flex min-h-[44px] items-center gap-2 font-bold text-forest">
+            <a href="#work" className="group mt-8 inline-flex min-h-[44px] items-center gap-2 font-bold text-heading">
               <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 group-hover:bg-[length:100%_2px]">
                 See what we do
               </span>

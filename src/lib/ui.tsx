@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
-import type { Detail, Campaign } from "@/data/site";
+import type { Detail, Campaign, GalleryItem } from "@/data/site";
 import { Modal } from "@/components/Modal";
 import { ModalBody } from "@/components/ModalBody";
 
@@ -10,6 +10,7 @@ export type ModalState =
   | { kind: "detail"; item: Detail }
   | { kind: "campaign"; item: Campaign }
   | { kind: "legal"; title: string }
+  | { kind: "gallery"; items: GalleryItem[]; index: number }
   | null;
 
 type UI = {
@@ -37,12 +38,13 @@ export function UIProvider({ children }: { children: ReactNode }) {
   const label =
     modal?.kind === "donate" ? "Donation summary"
     : modal?.kind === "legal" ? modal.title
+    : modal?.kind === "gallery" ? "Project photo viewer"
     : modal ? modal.item.title : "";
 
   return (
     <Ctx.Provider value={value}>
       {children}
-      <Modal open={!!modal} onClose={close} label={label}>
+      <Modal open={!!modal} onClose={close} label={label} wide={modal?.kind === "gallery"}>
         {modal && <ModalBody state={modal} />}
       </Modal>
     </Ctx.Provider>

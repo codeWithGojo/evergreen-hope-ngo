@@ -77,8 +77,8 @@ export function MobileMenu() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.55, duration: 0.6 }}
           >
-            <a href="#donate" onClick={close} className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full bg-sun text-[16px] font-bold text-ink active:scale-[.98]">
-              <Heart className="h-5 w-5 fill-ink" /> Donate now
+            <a href="#donate" onClick={close} className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full bg-sun text-[16px] font-bold text-onsun active:scale-[.98]">
+              <Heart className="h-5 w-5 fill-onsun" /> Donate now
             </a>
             <div className="flex items-center justify-between gap-3">
               <span className="flex min-w-0 items-center gap-2 text-sm text-white/65">

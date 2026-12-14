@@ -47,7 +47,7 @@ export function DonationSection() {
       <div className="wrap grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
         <div>
           <Reveal><SectionLabel tone="sun">Make a difference today</SectionLabel></Reveal>
-          <AnimatedHeading text={"Your Kindness Can\n*Change* a Life."} className="h-section mt-5 text-forest" />
+          <AnimatedHeading text={"Your Kindness Can\n*Change* a Life."} className="h-section mt-5 text-heading" />
           <Reveal delay={0.1}>
             <p className="mt-5 max-w-[32rem] text-[16.5px] leading-[1.7] text-ink/70">
               Choose how you&rsquo;d like to contribute. Every act of generosity helps create opportunities for
@@ -55,7 +55,7 @@ export function DonationSection() {
             </p>
           </Reveal>
 
-          <Reveal delay={0.15} className="mt-8 rounded-[28px] bg-white p-4 shadow-[0_30px_60px_-40px_rgba(4,41,31,.5)] ring-1 ring-ink/5 sm:p-6">
+          <Reveal delay={0.15} className="mt-8 rounded-[28px] bg-card p-4 shadow-[0_30px_60px_-40px_rgba(4,41,31,.5)] ring-1 ring-ink/5 sm:p-6">
             {/* Frequency toggle */}
             <div role="radiogroup" aria-label="Donation frequency" className="relative grid grid-cols-2 rounded-full bg-cream p-1">
               {(["once", "monthly"] as const).map((f) => (
@@ -88,7 +88,7 @@ export function DonationSection() {
                     onClick={() => pick(o)}
                     whileTap={{ scale: 0.95 }}
                     className={`relative min-h-[60px] rounded-2xl border-2 text-[18px] font-extrabold transition-colors duration-300 ${
-                      sel ? "border-forest bg-forest text-white" : "border-ink/10 bg-white text-ink hover:border-forest/40"
+                      sel ? "border-forest bg-forest text-white" : "border-ink/10 bg-card text-ink hover:border-heading/40"
                     }`}
                   >
                     {o === "custom" ? <span className="text-[15px]">Custom</span> : `$${o}`}
@@ -96,7 +96,7 @@ export function DonationSection() {
                       {sel && (
                         <motion.span
                           initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}
-                          className="absolute -right-1.5 -top-1.5 grid h-6 w-6 place-items-center rounded-full bg-sun text-ink"
+                          className="absolute -right-1.5 -top-1.5 grid h-6 w-6 place-items-center rounded-full bg-sun text-onsun"
                         >
                           <Check className="h-3.5 w-3.5" strokeWidth={3} />
                         </motion.span>
@@ -112,7 +112,7 @@ export function DonationSection() {
                 <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
                   <label htmlFor="custom-amount" className="mt-4 block text-[13px] font-bold text-ink/70">Custom amount (USD)</label>
                   <div className="relative mt-2">
-                    <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[18px] font-bold text-forest">$</span>
+                    <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[18px] font-bold text-heading">$</span>
                     <input
                       ref={input}
                       id="custom-amount"
@@ -137,7 +137,7 @@ export function DonationSection() {
               {error ? (
                 <p id={errId} className="font-semibold text-[#b42318]">{error}</p>
               ) : amount > 0 && amountImpact[amount] ? (
-                <p className="flex gap-2 text-forest">
+                <p className="flex gap-2 text-heading">
                   <Sparkles className="mt-0.5 h-4 w-4 flex-none text-sun" aria-hidden="true" />
                   <span><strong>${amount}</strong> {amountImpact[amount]}. <span className="text-ink/45">(Illustrative)</span></span>
                 </p>
@@ -148,7 +148,7 @@ export function DonationSection() {
 
             <div className="mt-2 flex flex-col gap-3 sm:flex-row">
               <MagneticButton onClick={submit} className="flex-1">
-                <Heart className="h-4 w-4 fill-ink" /> Donate Now
+                <Heart className="h-4 w-4 fill-onsun" /> Donate Now
               </MagneticButton>
               <MagneticButton href="#volunteer" variant="outline" className="flex-1">Become a Volunteer</MagneticButton>
             </div>

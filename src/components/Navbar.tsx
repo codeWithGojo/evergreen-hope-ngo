@@ -8,6 +8,7 @@ import { useUI } from "@/lib/ui";
 import { Logo } from "./ui/Logo";
 import { MagneticButton } from "./ui/MagneticButton";
 import { MobileMenu } from "./MobileMenu";
+import { ThemeToggle } from "./ui/ThemeToggle";
 
 export function Navbar() {
   const { menuOpen, setMenuOpen } = useUI();
@@ -64,8 +65,9 @@ export function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
+            <ThemeToggle />
             <MagneticButton href="#donate" className="hidden !min-h-[44px] !px-5 sm:inline-flex">
-              <Heart className="h-4 w-4 fill-ink transition-transform duration-300 group-hover:scale-125" /> Donate
+              <Heart className="h-4 w-4 fill-onsun transition-transform duration-300 group-hover:scale-125" /> Donate
             </MagneticButton>
             <button
               type="button"

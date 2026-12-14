@@ -99,26 +99,26 @@ export function VolunteerSection() {
             </MagneticButton>
           </div>
 
-          <div className="relative bg-white p-7 sm:p-10 lg:p-12">
+          <div className="relative bg-card p-7 sm:p-10 lg:p-12">
             <AnimatePresence mode="wait">
               {status === "done" ? (
                 <motion.div key="done" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="flex h-full flex-col items-start justify-center" role="status">
-                  <motion.span initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.1 }} className="grid h-16 w-16 place-items-center rounded-full bg-sage text-forest">
+                  <motion.span initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.1 }} className="grid h-16 w-16 place-items-center rounded-full bg-sage text-heading">
                     <CheckCircle2 className="h-8 w-8" />
                   </motion.span>
-                  <h3 className="mt-5 font-serif text-[30px] leading-tight text-forest">Thank you, {f.name.split(" ")[0]}.</h3>
+                  <h3 className="mt-5 font-serif text-[30px] leading-tight text-heading">Thank you, {f.name.split(" ")[0]}.</h3>
                   <p className="mt-3 text-ink/70">Your details passed validation for <strong>{f.interest}</strong>.</p>
                   <p className="mt-4 flex gap-2 rounded-2xl bg-sun/20 p-4 text-[14px] leading-relaxed text-ink/80">
                     <Info className="mt-0.5 h-4 w-4 flex-none" aria-hidden="true" />
                     Simulated submission: this demo has no backend, so nothing was sent or stored.
                   </p>
-                  <button type="button" onClick={reset} className="mt-6 min-h-[44px] font-bold text-forest underline decoration-sun decoration-2 underline-offset-4">
+                  <button type="button" onClick={reset} className="mt-6 min-h-[44px] font-bold text-heading underline decoration-sun decoration-2 underline-offset-4">
                     Submit another response
                   </button>
                 </motion.div>
               ) : (
                 <motion.form key="form" onSubmit={submit} noValidate initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-4" aria-label="Volunteer registration">
-                  <h3 className="font-serif text-[26px] text-forest">Volunteer sign-up</h3>
+                  <h3 className="font-serif text-[26px] text-heading">Volunteer sign-up</h3>
                   <div>
                     <label htmlFor="v-name" className="mb-1.5 block text-[13.5px] font-bold">Full name</label>
                     <input ref={nameRef} id="v-name" autoComplete="name" className="field" placeholder="Your full name" value={f.name} onChange={set("name")} onBlur={blur("name")} {...aria("name")} />

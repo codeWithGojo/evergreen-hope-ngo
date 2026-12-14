@@ -37,7 +37,7 @@ export function Stories() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
-                  <p className="text-[12.5px] font-semibold text-sage/80">
+                  <p className="text-[12.5px] font-semibold text-mint/80">
                     <span className="text-sun">{s.category}</span> · <time>{s.date}</time>
                   </p>
                   <h3 className="mt-2 font-serif text-[23px] leading-[1.2]">{s.title}</h3>

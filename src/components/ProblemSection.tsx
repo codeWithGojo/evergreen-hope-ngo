@@ -21,7 +21,7 @@ export function ProblemSection() {
         <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
           <div>
             <Reveal><SectionLabel tone="sun">The problem</SectionLabel></Reveal>
-            <AnimatedHeading text={"The Challenges\nWe *Cannot* Ignore."} className="h-section mt-5 text-forest" />
+            <AnimatedHeading text={"The Challenges\nWe *Cannot* Ignore."} className="h-section mt-5 text-heading" />
           </div>
           <Reveal delay={0.1}>
             <p className="max-w-[32rem] text-[16.5px] leading-[1.7] text-ink/70 lg:justify-self-end">
@@ -52,7 +52,7 @@ export function ProblemSection() {
                   <span className="grid h-11 w-11 place-items-center rounded-full bg-forest text-sun">
                     <Icon name={p.icon} className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-4 font-serif text-[22px] leading-tight text-forest sm:text-[26px]">{p.title}</h3>
+                  <h3 className="mt-4 font-serif text-[22px] leading-tight text-heading sm:text-[26px]">{p.title}</h3>
                   <p className="mt-2 text-[14.5px] leading-relaxed text-ink/65 sm:text-[15.5px]">{p.text}</p>
                 </Reveal>
               </article>

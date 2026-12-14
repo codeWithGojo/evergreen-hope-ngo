@@ -47,7 +47,7 @@ export function Hero() {
 
       <div className="wrap relative grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
         <div>
-          <motion.span {...fade(0.15)} className="eyebrow bg-white/10 text-sage ring-1 ring-white/15">
+          <motion.span {...fade(0.15)} className="eyebrow bg-white/10 text-mint ring-1 ring-white/15">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sun opacity-60 motion-reduce:hidden" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-sun" />
@@ -74,17 +74,23 @@ export function Hero() {
 
           <motion.div {...fade(0.75)} className="mt-8 flex flex-col gap-3 xs:flex-row">
             <MagneticButton href="#donate" className="xs:min-w-[170px]">
-              <Heart className="h-4 w-4 fill-ink" /> Donate Now
+              <Heart className="h-4 w-4 fill-onsun" /> Donate Now
             </MagneticButton>
             <MagneticButton href="#volunteer" variant="light">
               Become a Volunteer <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </MagneticButton>
           </motion.div>
 
-          <motion.p {...fade(0.9)} className="mt-7 flex items-center gap-2 text-[13px] text-white/55">
-            <ShieldCheck className="h-4 w-4 text-sun" aria-hidden="true" />
-            Transparent reporting on every programme we run
-          </motion.p>
+          <motion.div {...fade(0.9)} className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a href="#gallery" className="group inline-flex min-h-[44px] items-center gap-2 text-[15px] font-bold text-sun">
+              <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:100%_1.5px] bg-left-bottom bg-no-repeat pb-0.5">See our work in pictures</span>
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+            </a>
+            <span className="flex items-center gap-2 text-[13px] text-white/55">
+              <ShieldCheck className="h-4 w-4 text-sun" aria-hidden="true" />
+              Transparent reporting on every programme
+            </span>
+          </motion.div>
         </div>
 
         {/* Geometric photo collage */}
@@ -105,10 +111,10 @@ export function Hero() {
             <motion.div {...fade(0.7)} aria-hidden="true" className="col-span-2 row-span-2 rounded-tr-full bg-sun" />
 
             <motion.div style={{ y: yB }} className="col-span-2 row-span-2">
-              <motion.div {...fade(0.8)} className="flex h-full flex-col justify-end rounded-bl-[56px] rounded-br-[24px] rounded-t-[24px] bg-sage p-3 pl-4 text-forest sm:p-5">
+              <motion.div {...fade(0.8)} className="flex h-full flex-col justify-end rounded-bl-[56px] rounded-br-[24px] rounded-t-[24px] bg-sage p-3 pl-4 text-heading sm:p-5">
                 <span className="font-serif text-[26px] leading-none sm:text-[32px]">3</span>
                 <span className="mt-1 text-[11px] font-semibold leading-tight sm:text-[12.5px]">focus areas</span>
-                <span className="mb-3 mt-0.5 text-[10.5px] leading-tight text-forest/70 sm:mb-5 sm:text-[12px]">water · food · learning</span>
+                <span className="mb-3 mt-0.5 text-[10.5px] leading-tight text-heading/70 sm:mb-5 sm:text-[12px]">water · food · learning</span>
               </motion.div>
             </motion.div>
 

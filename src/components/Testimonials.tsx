@@ -34,7 +34,7 @@ export function Testimonials() {
       <div className="wrap">
         <div className="text-center">
           <Reveal><SectionLabel>See how your support changes lives</SectionLabel></Reveal>
-          <AnimatedHeading text="Real *Stories*, Real Impact" className="h-section mt-5 text-forest" />
+          <AnimatedHeading text="Real *Stories*, Real Impact" className="h-section mt-5 text-heading" />
           <Reveal delay={0.1} className="mt-4 flex justify-center">
             <SampleNote>Sample stories with fictional names — replace with real, consented testimonials.</SampleNote>
           </Reveal>
@@ -62,7 +62,7 @@ export function Testimonials() {
                 key={t.name}
                 aria-roledescription="slide"
                 aria-label={`${i + 1} of ${testimonials.length}`}
-                className={`flex w-[86%] flex-none snap-start flex-col rounded-[26px] bg-white p-6 ring-1 ring-ink/5 transition-[transform,box-shadow] duration-700 ease-soft sm:w-[48%] sm:p-8 lg:w-[calc((100%-32px)/3)] ${
+                className={`flex w-[86%] flex-none snap-start flex-col rounded-[26px] bg-card p-6 ring-1 ring-ink/5 transition-[transform,box-shadow] duration-700 ease-soft sm:w-[48%] sm:p-8 lg:w-[calc((100%-32px)/3)] ${
                   i === c.index ? "shadow-[0_26px_50px_-30px_rgba(4,41,31,.45)]" : ""
                 }`}
               >
@@ -93,7 +93,7 @@ export function Testimonials() {
               type="button"
               onClick={() => setPlaying((p) => !p)}
               aria-label={playing ? "Pause automatic rotation" : "Play automatic rotation"}
-              className="grid h-11 w-11 place-items-center rounded-full bg-white text-forest ring-1 ring-ink/10 transition hover:bg-forest hover:text-white active:scale-90"
+              className="grid h-11 w-11 place-items-center rounded-full bg-card text-heading ring-1 ring-ink/10 transition hover:bg-forest hover:text-white active:scale-90"
             >
               {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
             </button>

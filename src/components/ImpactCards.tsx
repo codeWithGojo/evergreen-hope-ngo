@@ -44,7 +44,7 @@ export function ImpactCards() {
           >
             {impact.map((item) => (
               <motion.article key={item.title} variants={staggerChild} className="w-[82%] flex-none snap-start xs:w-[74%] sm:w-[46%] lg:w-auto">
-                <TiltCard className="h-full rounded-[26px] bg-white text-ink">
+                <TiltCard className="h-full rounded-[26px] bg-card text-ink">
                   <button
                     type="button"
                     onClick={() => open({ kind: "detail", item })}
@@ -55,15 +55,15 @@ export function ImpactCards() {
                       <div className="tilt-img">
                         <Photo id={item.image} alt={item.alt} className="aspect-[4/3] w-full" sizes="(max-width: 640px) 80vw, 400px" />
                       </div>
-                      <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[12px] font-bold text-forest">
+                      <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-card/95 px-3 py-1.5 text-[12px] font-bold text-heading">
                         <Icon name={item.icon} className="h-3.5 w-3.5" /> {item.category}
                       </span>
                     </div>
                     <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
-                      <h3 className="font-serif text-[24px] leading-tight text-forest">{item.title}</h3>
+                      <h3 className="font-serif text-[24px] leading-tight text-heading">{item.title}</h3>
                       <p className="mt-2 text-[14.5px] leading-relaxed text-ink/65">{item.text}</p>
                       <div className="mt-auto flex items-center justify-between gap-3 pt-6">
-                        <span className="inline-flex items-center gap-2 rounded-full bg-sage px-3 py-2 text-[13px] font-bold text-forest">
+                        <span className="inline-flex items-center gap-2 rounded-full bg-sage px-3 py-2 text-[13px] font-bold text-heading">
                           <TrendingUp className="h-4 w-4" aria-hidden="true" /> {item.indicator}
                         </span>
                         <span className="grid h-11 w-11 flex-none place-items-center rounded-full bg-forest text-sun transition-transform duration-500 ease-soft group-hover:rotate-45 [.tilt.is-active_&]:rotate-45">

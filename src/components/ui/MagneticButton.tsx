@@ -4,11 +4,11 @@ import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useRef, type ReactNode, type MouseEvent } from "react";
 
 const styles = {
-  sun: "bg-sun text-ink hover:bg-[#ffd43b] shadow-[0_10px_30px_-12px_rgba(245,197,24,.7)]",
-  light: "border border-white/35 text-white hover:bg-white hover:text-forest",
+  sun: "bg-sun text-onsun hover:bg-[#ffd43b] shadow-[0_10px_30px_-12px_rgba(245,197,24,.7)]",
+  light: "border border-white/35 text-white hover:bg-card hover:text-heading",
   forest: "bg-forest text-white hover:bg-deep shadow-[0_12px_30px_-14px_rgba(6,78,59,.8)]",
-  outline: "border border-forest/30 text-forest hover:bg-forest hover:text-white",
-  white: "bg-white text-forest hover:bg-ivory",
+  outline: "border border-heading/30 text-heading hover:bg-forest hover:text-white",
+  white: "bg-card text-heading hover:bg-ivory",
 } as const;
 
 type Props = {

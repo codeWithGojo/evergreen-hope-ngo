@@ -21,7 +21,7 @@ export function Footer() {
             <div className="mt-6 flex gap-2">
               {socials.map((s) => (
                 <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${org.name} on ${s.label}`}
-                  className="grid h-11 w-11 place-items-center rounded-full ring-1 ring-white/15 transition duration-300 hover:-translate-y-0.5 hover:bg-sun hover:text-ink hover:ring-sun">
+                  className="grid h-11 w-11 place-items-center rounded-full ring-1 ring-white/15 transition duration-300 hover:-translate-y-0.5 hover:bg-sun hover:text-onsun hover:ring-sun">
                   <SocialIcon name={s.icon} />
                 </a>
               ))}

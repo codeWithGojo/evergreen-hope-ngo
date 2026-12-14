@@ -30,6 +30,7 @@ export const navLinks = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Our Work", href: "#work" },
+  { label: "Gallery", href: "#gallery" },
   { label: "Stories", href: "#stories" },
   { label: "Contact", href: "#contact" },
 ];
@@ -337,3 +338,23 @@ export const socials = [
   { label: "X", href: "https://x.com", icon: "x" },
   { label: "LinkedIn", href: "https://linkedin.com", icon: "linkedin" },
 ] as const;
+
+/** Project gallery — "Our work in pictures". SAMPLE captions; replace with real project photos. */
+export type GalleryItem = { id: string; category: "Water" | "Food" | "Education" | "Community"; title: string; place: string; alt: string; tall?: boolean };
+
+export const galleryCategories = ["All", "Water", "Food", "Education", "Community"] as const;
+
+export const gallery: GalleryItem[] = [
+  { id: "photo-1543181077-099f32f30a1c", category: "Water", title: "The long walk for water", place: "Northern region", alt: "People walking along a road carrying water containers", tall: true },
+  { id: "photo-1660015154403-0fd84e5d810d", category: "Water", title: "First water from the new pump", place: "Rural community", alt: "A villager pouring water into a container while others watch" },
+  { id: "photo-1593113616828-6f22bca04804", category: "Food", title: "Packing day with volunteers", place: "Lagos", alt: "Volunteers in blue shirts packing food into bags" },
+  { id: "photo-1770843093640-c44ae557928b", category: "Education", title: "A classroom ready to learn", place: "Partner school", alt: "Children seated in a bright classroom", tall: true },
+  { id: "photo-1509099381441-ea3c0cf98b94", category: "Food", title: "Planting for the next harvest", place: "Farmer group", alt: "A woman planting crops during the day" },
+  { id: "photo-1560220604-1985ebfe28b1", category: "Community", title: "Our volunteer crew", place: "Community day", alt: "Three men wearing yellow volunteer shirts" },
+  { id: "photo-1744809495173-217ca4faa8bc", category: "Education", title: "Focus in maths class", place: "Partner school", alt: "A student carefully drawing lines with a ruler" },
+  { id: "photo-1694286068611-d0c24cbc2cd5", category: "Food", title: "A shared community meal", place: "Food programme", alt: "People holding plates of freshly served food", tall: true },
+  { id: "photo-1783028104792-8506735c0383", category: "Community", title: "Setting up the supply tent", place: "Outreach day", alt: "Volunteers organising items under a blue tent outdoors" },
+  { id: "photo-1666281269793-da06484657e8", category: "Education", title: "Adult literacy circle", place: "Women's group", alt: "A group of women holding books" },
+  { id: "photo-1612139776934-02378cdb1ccd", category: "Water", title: "Life by the river", place: "River community", alt: "Children and adults standing together in shallow water" },
+  { id: "photo-1599059813005-11265ba4b4ce", category: "Community", title: "Sorting donated goods", place: "Warehouse", alt: "Volunteers sorting canned food donations" },
+];

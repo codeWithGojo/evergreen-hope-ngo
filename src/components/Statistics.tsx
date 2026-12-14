@@ -18,10 +18,10 @@ export function Statistics() {
               variants={staggerChild}
               className={`group relative flex flex-col gap-3 p-5 sm:p-7 ${i % 2 === 0 ? "border-r border-ink/10" : ""} ${i < 2 ? "border-b border-ink/10 lg:border-b-0" : ""} ${i === 1 ? "lg:border-r" : ""}`}
             >
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-sage text-forest transition-transform duration-500 ease-soft group-hover:-rotate-12 group-hover:scale-110">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-sage text-heading transition-transform duration-500 ease-soft group-hover:-rotate-12 group-hover:scale-110">
                 <Icon name={s.icon} className="h-5 w-5" />
               </span>
-              <span className="font-serif text-[34px] leading-none text-forest sm:text-[44px]">
+              <span className="font-serif text-[34px] leading-none text-heading sm:text-[44px]">
                 <CountUp value={s.value} suffix={s.suffix} />
               </span>
               <span className="text-[13.5px] font-semibold leading-snug text-ink/65 sm:text-[14.5px]">{s.label}</span>

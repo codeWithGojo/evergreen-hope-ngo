@@ -13,9 +13,9 @@ export function Newsletter() {
           <div aria-hidden="true" className="absolute -right-10 -top-10 h-40 w-40 rounded-bl-full bg-sun/50" />
           <div className="relative">
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-forest text-sun"><Mail className="h-5 w-5" aria-hidden="true" /></span>
-            <AnimatedHeading text={"Hope in your inbox,\n*once a month*."} className="mt-5 font-serif text-[32px] leading-[1.08] text-forest sm:text-[42px]" />
+            <AnimatedHeading text={"Hope in your inbox,\n*once a month*."} className="mt-5 font-serif text-[32px] leading-[1.08] text-heading sm:text-[42px]" />
             <Reveal delay={0.1}>
-              <p className="mt-4 max-w-[28rem] text-[16px] leading-[1.7] text-forest/75">
+              <p className="mt-4 max-w-[28rem] text-[16px] leading-[1.7] text-heading/75">
                 Field stories, campaign updates and honest reports on where your support goes. No spam, unsubscribe anytime.
               </p>
             </Reveal>

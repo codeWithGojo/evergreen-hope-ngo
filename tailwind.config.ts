@@ -1,6 +1,9 @@
 import type { Config } from "tailwindcss";
 
+const v = (n: string) => `rgb(var(--c-${n}) / <alpha-value>)`;
+
 const config: Config = {
+  darkMode: "class",
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     screens: { xs: "400px", sm: "640px", md: "768px", lg: "1024px", xl: "1280px" },
@@ -9,11 +12,17 @@ const config: Config = {
         forest: "#064E3B",
         deep: "#063B30",
         night: "#04291F",
-        ivory: "#FFFDF3",
-        cream: "#F8F6EA",
-        sage: "#DCEBE2",
+        // Theme-aware tokens (light/dark values live in globals.css)
+        ivory: v("ivory"),
+        cream: v("cream"),
+        sage: v("sage"),
+        ink: v("ink"),
+        card: v("card"),
+        heading: v("heading"),
+        // Fixed brand colours
         sun: "#F5C518",
-        ink: "#15211D",
+        onsun: "#15211D",
+        mint: "#DCEBE2",
       },
       fontFamily: {
         serif: ["'Playfair Display'", "Georgia", "serif"],

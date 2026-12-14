@@ -9,7 +9,7 @@ export function Logo({ light = true }: { light?: boolean }) {
           <path d="M16 12v15" stroke="#F5C518" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
       </span>
-      <span className={`font-serif text-[21px] font-semibold leading-none tracking-[-0.01em] ${light ? "text-white" : "text-forest"}`}>
+      <span className={`font-serif text-[21px] font-semibold leading-none tracking-[-0.01em] ${light ? "text-white" : "text-heading"}`}>
         Evergreen<span className="italic text-sun"> Hope</span>
       </span>
     </a>
